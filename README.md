@@ -15,14 +15,13 @@ A ROS 1 **Monte Carlo Localization (Particle Filter)** package for 2D mobile rob
 
 ## How It Works
 
-This package estimates a mobile robot's 2D pose \((x, y, \theta)\) in a known map using a particle filter loop:
+This package estimates a mobile robot's 2D pose $(x, y, \theta)$ in a known map using a particle filter loop:
 
-1. **Particle Initialization (`initParticles`):** Queries the `/static_map` service (`nav_msgs/GetMap`) and distributes N = 100 particles across the map boundaries with uniform initial weights (\(w_i = \frac{1}{N}\)).
-2. **Odometry Motion Model (`updateOdometry`):** Decomposes consecutive odometry poses into incremental motion primitives \((\delta_{rot1}, \delta_{trans}, \delta_{rot2})\) and propagates each particle with sampled Gaussian noise parameterized by \(\alpha_1 \dots \alpha_4\).
+1. **Particle Initialization (`initParticles`):** Queries the `/static_map` service (`nav_msgs/GetMap`) and distributes $N = 100$ particles across the map boundaries with uniform initial weights ($w_i = \frac{1}{N}$).
+2. **Odometry Motion Model (`updateOdometry`):** Decomposes consecutive odometry poses into incremental motion primitives $(\delta_{rot1}, \delta_{trans}, \delta_{rot2})$ and propagates each particle with sampled Gaussian noise parameterized by $\alpha_1 \dots \alpha_4$.
 3. **Likelihood Field Sensor Model (`updateLaser`):** Projects each particle's 2D LiDAR beam endpoints into the occupancy grid frame, evaluates hit probabilities against the precomputed likelihood field, and updates particle weights.
 4. **Weight Normalization & Resampling (`normalizeParticleWeights` / `resamplingParticles`):** Normalizes weights into a valid probability distribution and performs **low-variance (systematic) resampling** to duplicate high-likelihood poses and prune low-weight particles.
-5. **Pose & Covariance Estimation (`publishPose`):** Computes the weighted mean pose (x̄, ȳ, θ̄) and 3 × 3 covariance matrix Σ, broadcasting the `map` → `base_link_pf` TF transform and an RViz uncertainty ellipse marker.
-
+5. **Pose & Covariance Estimation (`publishPose`):** Computes the weighted mean pose $(\bar{x}, \bar{y}, \bar{\theta})$ and $3 \times 3$ covariance matrix $\Sigma$, broadcasting the `map` → `base_link_pf` TF transform and an RViz uncertainty ellipse marker.
 ---
 
 ## Dependencies
