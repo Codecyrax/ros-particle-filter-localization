@@ -53,7 +53,7 @@ This package estimates a mobile robot's 2D pose $(x, y, \theta)$ in a known map 
 ## Repository Structure
 
 ```text
-laser_based_localization_pf/
+ros-particle-filter-localization/
 ├── CMakeLists.txt
 ├── package.xml
 ├── README.md
