@@ -1,4 +1,4 @@
-# laser_based_localization_pf
+ # Monte Carlo Localization (Particle Filter)
 
 A ROS 1 **Monte Carlo Localization (Particle Filter)** package for 2D mobile robot localization using an odometry motion model, an occupancy-grid likelihood field sensor model, and low-variance resampling.
 
