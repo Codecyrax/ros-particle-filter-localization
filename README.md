@@ -1,4 +1,7 @@
- # ros-particle-filter-localization (Monte Carlo )
+# ros-particle-filter-localization (Monte Carlo )
+
+
+A ROS 1 **Monte Carlo Localization (Particle Filter)** package for 2D mobile robot localization using an odometry motion model, an occupancy-grid likelihood field sensor model, and low-variance resampling.
 
  ## Applications in Robotics & Autonomous Systems
 
@@ -9,9 +12,6 @@ Monte Carlo Localization (MCL) is a foundational state-estimation algorithm depl
 * **Global Localization & Kidnapped-Robot Recovery:** Unlike Extended Kalman Filters (EKF), which track a single unimodal Gaussian hypothesis and fail if initialized incorrectly, particle filters maintain a multi-modal belief distribution—allowing robots to recover from wheel slip, collisions, or unknown starting poses.
 * **Autonomous Driving & Outdoor Navigation:** Adapted for 2D/3D LiDAR map-matching in autonomous shuttles, underground mining vehicles, and agricultural rovers operating in urban canyons, tunnels, or tree canopies.
 * **Multi-Sensor Fusion Pipelines:** Serves as the LiDAR map-matching backbone paired with wheel odometry, IMUs, and visual odometry to bound long-term dead-reckoning drift.
-
-
-A ROS 1 **Monte Carlo Localization (Particle Filter)** package for 2D mobile robot localization using an odometry motion model, an occupancy-grid likelihood field sensor model, and low-variance resampling.
 
 > **Environment Note:** Originally developed and tested inside the **TUGraz Robotics ROS simulation environment**. Running this package requires a ROS 1 setup with a published 2D occupancy grid map (`map_server`), odometry, and a 2D laser scanner.
 
